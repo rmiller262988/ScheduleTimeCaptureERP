@@ -1,0 +1,3 @@
+# Optional AI dependencies (install only when enabling PyTorch model training/inference)
+# Keep separate from base requirements so CI/CD runtime remains lightweight.
+torch

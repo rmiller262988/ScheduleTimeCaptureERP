@@ -1,0 +1,85 @@
+Files in this folder:
+- wf_401_507_bulk_create.csv
+- wf_401_507_links.csv
+- jira_import.py
+- jira_import.ps1
+- jira_import_launcher.py
+- .env.example
+- run_jira_import.sh
+- run_jira_import.ps1
+- jira_create_payload_example.json
+- jira_link_payload_example.json
+
+Recommended import sequence:
+1. Import wf_401_507_bulk_create.csv into Jira as Story issues.
+2. Map External ID to a dedicated custom field if available. If not available, keep External ID in Summary or Description during import.
+3. Map Story Points to your Jira story point field.
+4. Map Sprint Plan to Fix Version, Sprint helper field, or leave as plain text if your Jira project does not allow direct sprint import.
+5. Apply labels exactly as provided.
+6. After issues exist, use wf_401_507_links.csv to create issue links of type blocks.
+
+Notes:
+- Jira CSV import support varies by project configuration. External issue links often need a second import or automation step.
+- If your Jira instance cannot import links directly from CSV, use the links file as a script input for Jira automation or bulk REST API calls.
+- The dependency model matches ENGINEERING_RUNBOOK.md Section 12.7.
+
+REST-based alternative:
+1. Copy values from `.env.example` into your shell environment before running the script:
+	- JIRA_BASE_URL=https://your-org.atlassian.net
+	- JIRA_EMAIL=your.name@company.com
+	- JIRA_API_TOKEN=your_api_token
+	- JIRA_PROJECT_KEY=WF
+2. Optional fields:
+	- JIRA_STORY_POINTS_FIELD=customfield_10016
+	- JIRA_EXTERNAL_ID_FIELD=customfield_12345
+	- JIRA_SPRINT_PLAN_FIELD=customfield_12346
+3. Dry run create payload generation:
+	- python jira/import/jira_import.py create --dry-run
+4. Create issues through Jira REST API:
+	- python jira/import/jira_import.py create
+5. Create links after issues exist:
+	- python jira/import/jira_import.py link
+6. The script writes jira_issue_key_map.json after create; the link step reads that file.
+
+PowerShell alternative:
+1. Set the same environment variables from `.env.example` in PowerShell:
+	- $env:JIRA_BASE_URL = "https://your-org.atlassian.net"
+	- $env:JIRA_EMAIL = "your.name@company.com"
+	- $env:JIRA_API_TOKEN = "your_api_token"
+	- $env:JIRA_PROJECT_KEY = "WF"
+2. Optional fields:
+	- $env:JIRA_STORY_POINTS_FIELD = "customfield_10016"
+	- $env:JIRA_EXTERNAL_ID_FIELD = "customfield_12345"
+	- $env:JIRA_SPRINT_PLAN_FIELD = "customfield_12346"
+3. Dry run:
+	- pwsh jira/import/jira_import.ps1 create -DryRun
+4. Create issues:
+	- pwsh jira/import/jira_import.ps1 create
+5. Create links:
+	- pwsh jira/import/jira_import.ps1 link
+
+Interactive launcher:
+1. Run the launcher and answer the prompts:
+	- python jira/import/jira_import_launcher.py
+2. Run create only:
+	- python jira/import/jira_import_launcher.py --mode create
+3. Run link only:
+	- python jira/import/jira_import_launcher.py --mode link
+4. Force a specific engine:
+	- python jira/import/jira_import_launcher.py --engine python
+	- python jira/import/jira_import_launcher.py --engine powershell
+5. Preview without sending requests:
+	- python jira/import/jira_import_launcher.py --dry-run
+6. Run fully non-interactive when env vars are already set:
+	- python jira/import/jira_import_launcher.py --mode both --engine python --no-prompt
+
+Wrapper scripts:
+1. Copy `jira/import/.env.example` to `jira/import/.env` and fill in real values.
+2. Run from bash using the repo virtual environment automatically:
+	- bash jira/import/run_jira_import.sh --mode both --engine python --no-prompt
+3. Run from PowerShell on Windows:
+	- pwsh jira/import/run_jira_import.ps1 --mode both --engine python --no-prompt
+4. Override env file or Python path if needed:
+	- JIRA_ENV_FILE=/custom/path/.env bash jira/import/run_jira_import.sh --dry-run
+	- $env:JIRA_ENV_FILE = "C:\custom\.env"
+	- $env:PYTHON_BIN = "C:\path\to\python.exe"

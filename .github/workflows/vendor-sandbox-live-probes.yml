@@ -1,0 +1,120 @@
+---
+name: Vendor Sandbox Live Probes
+
+"on":
+  workflow_dispatch:
+
+jobs:
+  live-sandbox-probes:
+    name: Live Sandbox Connectivity and Auth Probes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Validate required secrets are present
+        shell: bash
+        env:
+          ADP_SANDBOX_PROBE_URL: ${{ secrets.ADP_SANDBOX_PROBE_URL }}
+          ADP_SANDBOX_TOKEN: ${{ secrets.ADP_SANDBOX_TOKEN }}
+          WORKDAY_SANDBOX_PROBE_URL: ${{ secrets.WORKDAY_SANDBOX_PROBE_URL }}
+          WORKDAY_SANDBOX_TOKEN: ${{ secrets.WORKDAY_SANDBOX_TOKEN }}
+          PAYCHEX_SANDBOX_PROBE_URL: ${{ secrets.PAYCHEX_SANDBOX_PROBE_URL }}
+          PAYCHEX_SANDBOX_TOKEN: ${{ secrets.PAYCHEX_SANDBOX_TOKEN }}
+          STRIPE_TEST_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          required=(
+            ADP_SANDBOX_PROBE_URL
+            ADP_SANDBOX_TOKEN
+            WORKDAY_SANDBOX_PROBE_URL
+            WORKDAY_SANDBOX_TOKEN
+            PAYCHEX_SANDBOX_PROBE_URL
+            PAYCHEX_SANDBOX_TOKEN
+            STRIPE_TEST_SECRET_KEY
+          )
+          missing=0
+          for k in "${required[@]}"; do
+            if [[ -z "${!k:-}" ]]; then
+              echo "Missing required secret: $k"
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            exit 1
+          fi
+
+      - name: Probe ADP sandbox endpoint
+        shell: bash
+        env:
+          URL: ${{ secrets.ADP_SANDBOX_PROBE_URL }}
+          TOKEN: ${{ secrets.ADP_SANDBOX_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --write-out '%{http_code}' --output /tmp/adp_probe.out \
+            --connect-timeout 10 --max-time 30 --retry 2 --retry-connrefused \
+            -H "Authorization: Bearer $TOKEN" \
+            "$URL")
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "ADP probe failed with HTTP $status"
+            echo "ADP probe response preview:"
+            head -c 300 /tmp/adp_probe.out || true
+            exit 1
+          fi
+          echo "ADP probe passed with HTTP $status"
+
+      - name: Probe Workday sandbox endpoint
+        shell: bash
+        env:
+          URL: ${{ secrets.WORKDAY_SANDBOX_PROBE_URL }}
+          TOKEN: ${{ secrets.WORKDAY_SANDBOX_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --write-out '%{http_code}' --output /tmp/workday_probe.out \
+            --connect-timeout 10 --max-time 30 --retry 2 --retry-connrefused \
+            -H "Authorization: Bearer $TOKEN" \
+            "$URL")
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "Workday probe failed with HTTP $status"
+            echo "Workday probe response preview:"
+            head -c 300 /tmp/workday_probe.out || true
+            exit 1
+          fi
+          echo "Workday probe passed with HTTP $status"
+
+      - name: Probe Paychex sandbox endpoint
+        shell: bash
+        env:
+          URL: ${{ secrets.PAYCHEX_SANDBOX_PROBE_URL }}
+          TOKEN: ${{ secrets.PAYCHEX_SANDBOX_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --write-out '%{http_code}' --output /tmp/paychex_probe.out \
+            --connect-timeout 10 --max-time 30 --retry 2 --retry-connrefused \
+            -H "Authorization: Bearer $TOKEN" \
+            "$URL")
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "Paychex probe failed with HTTP $status"
+            echo "Paychex probe response preview:"
+            head -c 300 /tmp/paychex_probe.out || true
+            exit 1
+          fi
+          echo "Paychex probe passed with HTTP $status"
+
+      - name: Probe Stripe test account endpoint
+        shell: bash
+        env:
+          STRIPE_TEST_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --write-out '%{http_code}' --output /tmp/stripe_probe.out \
+            --connect-timeout 10 --max-time 30 --retry 2 --retry-connrefused \
+            -u "$STRIPE_TEST_SECRET_KEY:" \
+            https://api.stripe.com/v1/account)
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "Stripe probe failed with HTTP $status"
+            echo "Stripe probe response preview:"
+            head -c 300 /tmp/stripe_probe.out || true
+            exit 1
+          fi
+          echo "Stripe probe passed with HTTP $status"

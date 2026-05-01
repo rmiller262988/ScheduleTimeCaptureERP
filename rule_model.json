@@ -1,0 +1,10 @@
+{
+  "rule_type": "overtime",
+  "conditions": {
+    "hours_per_day": { ">": 8 }
+  },
+  "actions": {
+    "pay_multiplier": 1.5
+  },
+  "effective_date": "2026-01-01"
+}

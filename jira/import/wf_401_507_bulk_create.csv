@@ -1,0 +1,85 @@
+External ID,Issue Type,Summary,Description,Priority,Labels,Story Points,Sprint Plan,Dependency Notes
+WF-401,Story,End-to-end user journey automation,"Add automated E2E coverage for critical employee and manager workflows.
+
+Acceptance Criteria:
+- E2E tests cover register/login, clock-in/out, manager approval, payroll preview, password reset, and logout.
+- Test suite runs in CI and publishes pass/fail artifacts.
+- Flaky test threshold and retry policy are documented.",High,"release:end-user-ready,e2e,quality",8,Sprint 4B,"Depends on WF-402, WF-403, WF-404"
+WF-402,Story,Frontend RBAC and route guard hardening,"Ensure role-based UI access is enforced consistently with backend RBAC.
+
+Acceptance Criteria:
+- Employee cannot access manager-only pages through direct URL navigation.
+- Manager/admin navigation and actions remain available.
+- 401/403 API responses show actionable UI messaging.",High,"release:end-user-ready,frontend,rbac",5,Sprint 4A,"Feeds WF-401"
+WF-403,Story,Approval audit trail and rejection reason policy,"Capture complete approval lifecycle events for compliance and supportability.
+
+Acceptance Criteria:
+- Approve/reject actions persist actor, timestamp, status, and reason.
+- Rejection reason is required and returned to employee timeline views.
+- Audit records are queryable by date range and entity id.",High,"release:end-user-ready,audit,approvals",8,Sprint 4B,"Feeds WF-401"
+WF-404,Story,Schedule and time history pagination/filtering,"Make employee and manager list views production-usable under higher data volume.
+
+Acceptance Criteria:
+- Schedule and time history endpoints support pagination and date filters.
+- Frontend tables expose filter controls and page navigation.
+- Empty/loading/error states are implemented and accessible.",Medium,"release:end-user-ready,frontend,api",5,Sprint 4A,"Feeds WF-401"
+WF-405,Story,Form/input validation hardening,"Tighten input constraints to avoid malformed requests and data quality issues.
+
+Acceptance Criteria:
+- Backend validates period, shift, location, and username with explicit error payloads.
+- Frontend applies matching client-side constraints for fast feedback.
+- Invalid payload tests are added for all updated routes.",High,"release:end-user-ready,validation,api",3,Sprint 4A,"Precedes WF-406"
+WF-406,Story,Idempotency and duplicate-submit protection,"Prevent duplicate writes from retries and repeated user actions.
+
+Acceptance Criteria:
+- Duplicate clock-in and duplicate schedule publish are safely rejected or deduplicated.
+- Approve/reject actions are idempotent for the same entry/state.
+- Frontend disables duplicate action submissions until completion.",High,"release:end-user-ready,idempotency,frontend,api",5,Sprint 4B,"Depends on WF-405"
+WF-407,Story,Accessibility and mobile usability QA,"Validate that primary user flows are usable and understandable across devices.
+
+Acceptance Criteria:
+- Keyboard navigation, focus order, and visible focus states are verified.
+- Color contrast and form validation messaging meet WCAG AA targets for key screens.
+- Mobile viewport QA completed for auth, employee, and manager flows.",Medium,"release:end-user-ready,accessibility,qa",5,Sprint 4A,"Independent; validates Sprint 4 UI"
+WF-501,Story,Auth endpoint rate limiting and abuse controls,"Protect auth and reset endpoints from brute-force and abuse patterns.
+
+Acceptance Criteria:
+- Rate limits enforce per-identity and per-IP thresholds on token and password-reset routes.
+- Backoff/lockout behavior is documented and test-covered.
+- Abuse events are logged with traceable request identifiers.",High,"release:preprod-gate,security,auth",5,Sprint 5A,"Depends on WF-502"
+WF-502,Story,Security headers CORS and token policy finalization,"Finalize transport and browser security posture for production traffic.
+
+Acceptance Criteria:
+- Production CORS allowlist is configured and verified.
+- Baseline headers (CSP, HSTS, X-Content-Type-Options) are enforced.
+- Token storage/rotation and expiry behavior are documented in runbooks.",High,"release:preprod-gate,security,platform",5,Sprint 5A,"Depends on WF-503; feeds WF-501"
+WF-503,Story,Secrets and configuration hardening,"Remove remaining dev defaults and centralize runtime secrets management.
+
+Acceptance Criteria:
+- Secrets are sourced from managed secret store in deploy environments.
+- No default credentials remain in deploy templates or workflow variables.
+- Config validation fails startup for missing required secrets.",High,"release:preprod-gate,security,config",5,Sprint 5A,"Feeds WF-502 and WF-504"
+WF-504,Story,Migration safety gate in CI,"Ensure schema changes are safely deployable before merge/release.
+
+Acceptance Criteria:
+- CI job runs migration upgrade and downgrade checks in ephemeral database.
+- Migration failures block merge.
+- Migration execution logs are retained as build artifacts.",Medium,"release:preprod-gate,ci,migrations",3,Sprint 5A,"Depends on WF-503; feeds WF-505"
+WF-505,Story,Observability dashboards and actionable alerting,"Establish production-grade telemetry and alert response paths.
+
+Acceptance Criteria:
+- Dashboard includes auth failures, request latency, error rates, and queue health.
+- Alert thresholds are defined for SLO breaches and integration failures.
+- On-call runbook links and escalation path are attached to alerts.",High,"release:preprod-gate,observability,sre",8,Sprint 5B,"Depends on WF-501 and WF-504; feeds WF-506 and WF-507"
+WF-506,Story,Backup restore and rollback evidence run,"Execute and document operational recovery drills before production launch.
+
+Acceptance Criteria:
+- Backup restore drill completes within target RTO/RPO.
+- Application rollback drill is executed in preproduction.
+- Evidence package is stored with timestamped outputs and owner sign-off.",High,"release:preprod-gate,dr,operations",5,Sprint 5B,"Depends on WF-505; feeds WF-507"
+WF-507,Story,UAT completion and go-live sign-off package,"Close release governance with formal user acceptance and launch approvals.
+
+Acceptance Criteria:
+- UAT scripts executed for employee, manager, and admin personas.
+- All Sev-1/Sev-2 defects are resolved or approved with mitigation.
+- Final go-live checklist is approved by Engineering, Security, and Operations.",High,"release:go-live-signoff,uat,release",5,Sprint 5B,"Depends on WF-401, WF-505, WF-506"

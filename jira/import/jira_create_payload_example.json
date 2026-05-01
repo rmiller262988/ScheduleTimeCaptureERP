@@ -1,0 +1,63 @@
+{
+  "fields": {
+    "project": {
+      "key": "WF"
+    },
+    "summary": "End-to-end user journey automation",
+    "issuetype": {
+      "name": "Story"
+    },
+    "priority": {
+      "name": "High"
+    },
+    "labels": [
+      "release:end-user-ready",
+      "e2e",
+      "quality"
+    ],
+    "customfield_10016": 8,
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Add automated E2E coverage for critical employee and manager workflows."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Acceptance Criteria:"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "E2E tests cover register/login, clock-in/out, manager approval, payroll preview, password reset, and logout."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

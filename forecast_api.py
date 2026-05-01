@@ -1,0 +1,2 @@
+FORECAST_METHOD = "POST"
+FORECAST_PATH = "/api/v1/forecast"

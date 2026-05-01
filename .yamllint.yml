@@ -1,0 +1,17 @@
+---
+extends: default
+
+rules:
+  # GitHub Actions workflows routinely exceed 80 chars in inlineScript/run blocks.
+  # 160 chars is a practical limit that still catches truly egregious lines.
+  line-length:
+    max: 160
+    level: warning
+
+  # GitHub Actions uses `on:` as a trigger key; yamllint flags it as truthy.
+  # Disable key-level truthy checks — value-level checks remain active.
+  truthy:
+    check-keys: false
+
+  # Require --- document-start marker in all YAML files.
+  document-start: enable

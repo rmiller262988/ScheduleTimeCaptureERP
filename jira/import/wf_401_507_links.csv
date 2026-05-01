@@ -1,0 +1,14 @@
+Source External ID,Link Type,Destination External ID,Notes
+WF-405,blocks,WF-406,Validation hardening should land before idempotency work
+WF-402,blocks,WF-401,UI RBAC guards should stabilize before E2E automation
+WF-403,blocks,WF-401,Approval audit trail should exist before full workflow automation
+WF-404,blocks,WF-401,Pagination/filtering should be in place before final E2E baselines
+WF-503,blocks,WF-502,Secret management should be finalized before browser/security policy hardening
+WF-502,blocks,WF-501,Security posture should be stable before auth abuse controls are finalized
+WF-503,blocks,WF-504,Managed config should exist before CI migration safety checks are finalized
+WF-501,blocks,WF-505,Observability should capture final abuse-control behavior
+WF-504,blocks,WF-505,Observability should include migration gate outcomes and deployment signals
+WF-505,blocks,WF-506,Recovery drills should run with dashboards and alerts in place
+WF-401,blocks,WF-507,UAT sign-off depends on end-to-end user journey evidence
+WF-505,blocks,WF-507,UAT sign-off depends on production-grade observability readiness
+WF-506,blocks,WF-507,UAT sign-off depends on recovery drill evidence

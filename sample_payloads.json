@@ -1,0 +1,41 @@
+{
+  "register_user_request": {
+    "username": "newuser",
+    "password": "securepass123",
+    "role": "employee"
+  },
+  "register_user_response": {
+    "username": "newuser",
+    "role": "employee",
+    "created": true
+  },
+  "login_request": {
+    "username": "alice",
+    "password": "password123"
+  },
+  "login_response": {
+    "access_token": "<jwt_token>",
+    "token_type": "bearer"
+  },
+  "create_time_entry_request": {
+    "employee_id": "E100",
+    "clock_in": "2026-04-01T08:00:00",
+    "clock_out": "2026-04-01T16:00:00",
+    "approved": true
+  },
+  "create_time_entry_response": {
+    "id": 1,
+    "employee_id": "E100",
+    "clock_in": "2026-04-01T08:00:00",
+    "clock_out": "2026-04-01T16:00:00",
+    "approved": true
+  },
+  "password_reset_request": {
+    "username": "alice"
+  },
+  "password_reset_confirm": {
+    "username": "alice",
+    "token": "<reset_token>",
+    "new_password": "newsecurepass456"
+  }
+}

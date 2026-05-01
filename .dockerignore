@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# VCS and editor files
+.git/
+.gitignore
+.vscode/
+
+# Local env/config
+.env
+
+# Test and docs assets not needed in runtime image
+tests/
+*.md
+
+# OS noise
+.DS_Store
+Thumbs.db

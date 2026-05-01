@@ -1,0 +1,6 @@
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["."]
+extraPaths = ["."]
+venvPath = "."
+venv = ".venv"
